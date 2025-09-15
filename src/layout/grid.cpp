@@ -356,8 +356,8 @@ void HTLayoutGrid::render() {
         if (global_box.expand(BORDERSIZE).intersection(global_mon_box).empty())
             continue;
 
-        const CGradientValueData border_col =
-            monitor->m_activeWorkspace->m_id == ws_id ? *ACTIVECOL : *INACTIVECOL;
+        // In overview mode, all workspace borders should use inactive color
+        const CGradientValueData border_col = *INACTIVECOL;
         CBox border_box = ws_layout.box;
 
         CBorderPassElement::SBorderData data;
@@ -408,9 +408,8 @@ void HTLayoutGrid::render() {
             if (monitor->m_transform % 2 == 1)
                 std::swap(render_box.w, render_box.h);
 
-            const CGradientValueData border_col =
-                monitor->m_activeWorkspace->m_id == start_workspace->m_id ? *ACTIVECOL
-                                                                          : *INACTIVECOL;
+            // In overview mode, all workspace borders should use inactive color
+            const CGradientValueData border_col = *INACTIVECOL;
             CBox border_box = ws_box;
 
             CBorderPassElement::SBorderData data;
